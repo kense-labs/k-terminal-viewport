@@ -1,7 +1,7 @@
 namespace terminal_viewport;
 
 import std;
-import .internal.core;
+import .internal.terminal_viewport_core;
 
 struct ViewportResult {
     ok:        bool = false,
@@ -21,6 +21,6 @@ fn scroll_to(total_lines: i64, view_h: i64, target_line: i64) -> ViewportResult 
         return ViewportResult { ok: false, rc: 1, .. };
     }
     let max_top = if total_lines > view_h { total_lines - view_h } else { 0 };
-    let clamped = core::clamp_i64(target_line, 0, max_top);
+    let clamped = terminal_viewport_core::clamp_i64(target_line, 0, max_top);
     return ViewportResult { ok: true, rc: 0, top_line: clamped, at_bottom: clamped == max_top };
 }

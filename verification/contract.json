@@ -2,7 +2,7 @@
   "scope": "终端滚动视窗控制器，计算最大可滚动顶行、钳制目标行号并给出底端贴底（follow）标记。",
   "domain": "总内容行数、视窗高度与目标顶行共 48 组终端视窗滚动验证。",
   "mutant": [
-    "    let clamped = core::clamp_i64(target_line, 0, max_top);",
+    "    let clamped = terminal_viewport_core::clamp_i64(target_line, 0, max_top);",
     "    let clamped = target_line;"
   ]
 }
