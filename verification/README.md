@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `55df021cd8291606ae61be24ecb696d10797666b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `df8279888962c5b6f2ed50f4a529df1c5d6fc458`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为终端滚动视窗控制器，计算最大可滚动顶行、钳制目标行号并给出底端贴底（follow）标记。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 8 个，为假的有 16 个。
 - 输入边界为总内容行数、视窗高度与目标顶行共 48 组终端视窗滚动验证。
-- 契约文件 SHA-256 为 `77f6d191eba44d32c7ab7291e6faa956d3e0a239ed912fb6f969457511cd3603`。
+- 契约文件 SHA-256 为 `17cc72c1b0e940fcef56be9f3b2710c067f60e6594bd63e7cc35cba510f04a2c`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    let clamped = core::clamp_i64(target_line, 0, max_top);` 改为 `    let clamped = target_line;` 后，第 12 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    let clamped = terminal_viewport_core::clamp_i64(target_line, 0, max_top);` 改为 `    let clamped = target_line;` 后，第 12 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

@@ -1,6 +1,6 @@
 # k-terminal-viewport
 
-K1251 · 滚动视窗 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1251 · 滚动视窗 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 终端滚动视窗控制器，计算最大可滚动顶行、钳制目标行号并给出底端贴底（follow）标记。
 
@@ -11,7 +11,7 @@ K1251 · 滚动视窗 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import terminal_viewport;`：
 
 ```sh
-k add kense-labs/k-terminal-viewport --version "^0.1.0"
+k add kense-labs/k-terminal-viewport --version "^0.1.1"
 k lock
 k audit
 ```
