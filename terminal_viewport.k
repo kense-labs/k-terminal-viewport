@@ -10,13 +10,13 @@ struct ViewportResult {
     at_bottom: bool = false,
 }
 
-fn viewport_diagnostic(rc: i64) -> const u8[:] {
+inline fn viewport_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_viewport_height"; }
     return "unknown_error";
 }
 
-fn scroll_to(total_lines: i64, view_h: i64, target_line: i64) -> ViewportResult {
+inline fn scroll_to(total_lines: i64, view_h: i64, target_line: i64) -> ViewportResult {
     if total_lines < 0 || view_h <= 0 {
         return ViewportResult { ok: false, rc: 1, .. };
     }
